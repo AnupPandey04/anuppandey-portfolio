@@ -47,7 +47,7 @@ export default function Navbar() {
     >
       <div className="wrap header-inner">
         <a className="brand" href="#about" aria-label="AP, Anup Pandey home" onClick={() => setOpen(false)}>
-          <span aria-hidden="true">&lt;</span>AP<span aria-hidden="true">/&gt;</span>
+          <img src="/monogram.svg" width="53" height="36" alt="AP" />
         </a>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open}
           aria-controls="navigation" aria-label={open ? 'Close menu' : 'Open menu'}

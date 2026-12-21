@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="11" fill="#171426"/>
-  <path d="M6 34 15 14l9 20M10 27h10M29 34V14h6a6 6 0 0 1 0 12h-6" stroke="#bcabff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 42" fill="none">
+  <defs><linearGradient id="ice"><stop stop-color="#51fdf6"/><stop offset="1" stop-color="#3e99ff"/></linearGradient></defs>
+  <path fill="#f3f9ff" d="M0 38 23 4h7l4 34h-8l-1-7H14l5-7h5l-1-8L9 38Z"/>
+  <path fill="url(#ice)" d="M34 4h17c9 0 13 7 9 15-2 5-7 8-14 8h-2l-3 11h-5l-1-9 3-10h10c3 0 5-2 5-5 0-2-1-3-4-3H35Z"/>
 </svg>

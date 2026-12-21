@@ -36,4 +36,6 @@ Run `npm run lint` and `npm run build` before deploying. Use `npm run preview` t
 
 ## Interface checks
 
+Drag the WebGL knot or focus it and use the arrow keys. Home resets the camera. Automatic motion pauses off screen and starts paused with reduced motion enabled. If WebGL 2 is unavailable, the site displays a still rendered from the same shaders.
+
 Check the mobile menu, section links and expanded galleries at phone and desktop widths. Use Tab to reach each project and certificate, Enter to open its details and Escape to return. When testing contact form behaviour, mock the EmailJS request to avoid sending a real message.
