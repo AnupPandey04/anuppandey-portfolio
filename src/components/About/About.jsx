@@ -63,7 +63,7 @@ export default function About() {
         <div className="wrap hero-inner">
           <div className="intro">
             <p className="identity">Hi, I’m <strong>Anup Pandey</strong></p>
-            <h1 id="name">Full-Stack <span>Developer.</span></h1>
+            <h1 id="name">Software <span>Engineer.</span></h1>
             <p className="bio">
               I build web apps, train machine learning models and automate cloud deployments.
               I’m a final-year computer science student at Lovely Professional University.
