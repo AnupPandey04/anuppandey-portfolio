@@ -1,89 +1,53 @@
-import { TypeAnimation } from 'react-type-animation';
-import Tilt from 'react-parallax-tilt';
-import profileImage from '../../assets/profile2.jpeg';
+import { FiArrowDown, FiFileText, FiMail, FiMapPin } from 'react-icons/fi'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { SiDocker, SiNodedotjs, SiReact } from 'react-icons/si'
+import profileImage from '../../assets/profile2.jpeg'
+import python from '../../assets/tech_logo/python.png'
+import { links } from '../../constants'
 
-const About = () => {
+function Portrait() {
   return (
-    <section id="about" className="py-4 px-[7vw] md:px-[7vw] lg:px-[20vw] font-sans mt-4 md:mt-8 lg:mt-10">
-      <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-10">
+    <div className="portrait">
+      <div className="orbit outer" aria-hidden="true" />
+      <div className="orbit inner" aria-hidden="true" />
+      <div className="portrait-photo">
+        <img src={profileImage} alt="Anup Pandey" width="1264" height="1346" fetchPriority="high" />
+      </div>
+      <span className="satellite react" aria-hidden="true"><SiReact /></span>
+      <span className="satellite python" aria-hidden="true"><img src={python} alt="" /></span>
+      <span className="satellite node" aria-hidden="true"><SiNodedotjs /></span>
+      <span className="satellite docker" aria-hidden="true"><SiDocker /></span>
+    </div>
+  )
+}
 
-        {/* Left Side */}
-        <div className="md:w-1/2 text-center md:text-left">
-
-          {/* Greeting */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 leading-tight">
-            Hi, I am
-          </h1>
-
-          {/* Name */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
-            Anup Pandey
-          </h2>
-
-          {/* Skills Typing Effect */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-[#8245ec] leading-tight">
-            <span className="text-white">I am a </span>
-            <TypeAnimation
-              sequence={[
-                'Problem Solver', 2000,
-                'Full-Stack MERN Developer', 2000,
-                'Data Science Enthusiast', 2000,
-                'Machine Learning Practitioner', 2000,
-                'AI Developer', 2000,
-              ]}
-              speed={50}
-              repeat={Infinity}
-              cursor={true}
-            />
-          </h3>
-
-          {/* About Paragraph */}
-          <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 leading-relaxed">
-            I’m Anup Pandey, a Full-Stack MERN Developer and AI enthusiast with a strong 
-            background in Data Science and Machine Learning. I specialize in building 
-            end-to-end web applications, integrating AI models, and creating intelligent 
-            user experiences. I enjoy solving real-world problems through clean code, 
-            powerful data insights, and innovative AI integrations.
+export default function About() {
+  return (
+    <section className="hero" id="about" aria-labelledby="name">
+      <div className="wrap hero-inner">
+        <div className="intro">
+          <p className="eyebrow">Hello, I’m</p>
+          <h1 id="name">Anup Pandey<span>.</span></h1>
+          <p className="role">Full-Stack Developer</p>
+          <p className="bio">
+            I’m a final-year computer science student at Lovely Professional University.
+            I build web apps, train machine learning models and automate cloud deployments.
           </p>
-
-          {/* Resume Button */}
-          <a
-            href="https://drive.google.com/file/d/1WikIaudM2p2OsNT5y2iV8PuvIcwFoTjP/view?usp=drive_link"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-white py-3 px-8 rounded-full text-lg font-bold transition duration-300 transform hover:scale-105"
-            style={{
-              background: 'linear-gradient(90deg, #8245ec, #a855f7)',
-              boxShadow: '0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec',
-            }}
-          >
-            DOWNLOAD CV
-          </a>
-
+          <div className="actions">
+            <a className="btn primary" href="#work">View projects <FiArrowDown aria-hidden="true" /></a>
+            <a className="btn" href={links.resume} target="_blank" rel="noopener noreferrer">
+              <FiFileText aria-hidden="true" /> View résumé
+            </a>
+          </div>
+          <div className="socials">
+            <a href={links.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><FaGithub /></a>
+            <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><FaLinkedinIn /></a>
+            <a href={'mailto:' + links.email} aria-label="Email Anup"><FiMail /></a>
+            <span><FiMapPin aria-hidden="true" /> India</span>
+          </div>
         </div>
-
-        {/* Right Side */}
-        <div className="md:w-1/2 flex justify-center md:justify-end">
-          <Tilt
-            className="w-48 h-48 sm:w-64 sm:h-64 md:w-[28rem] md:h-[28rem] border-4 border-purple-700 rounded-full"
-            tiltMaxAngleX={20}
-            tiltMaxAngleY={20}
-            perspective={1000}
-            scale={1.05}
-            transitionSpeed={1000}
-            gyroscope={true}
-          >
-            <img
-              src={profileImage}
-              alt="Anup Pandey"
-              className="w-full h-full rounded-full object-cover drop-shadow-[0_10px_20px_rgba(130,69,236,0.5)]"
-            />
-          </Tilt>
-        </div>
-
+        <Portrait />
       </div>
     </section>
-  );
-};
-
-export default About;
+  )
+}

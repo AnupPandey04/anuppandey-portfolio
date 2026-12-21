@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" fill="none">
+  <defs>
+    <radialGradient id="glow" cx=".55" cy=".37" r=".73"><stop stop-color="#167e77"/><stop offset="1" stop-color="#05232d"/></radialGradient>
+    <linearGradient id="bars" x2="0" y2="1"><stop stop-color="#68f8ca"/><stop offset="1" stop-color="#1ec9af" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#06494d"/><stop offset="1" stop-color="#062036"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.6" fill="#c2fff9" opacity=".2"/></pattern>
+  </defs>
+  <path fill="url(#glow)" d="M0 0h640v340H0z"/><path fill="url(#dots)" d="M0 0h640v340H0z"/>
+  <g transform="translate(113 50) skewY(-4)">
+    <rect width="394" height="244" y="19" rx="19" fill="#001828" opacity=".55"/>
+    <rect width="394" height="244" y="11" rx="19" stroke="#337c7a" stroke-width="2" fill="url(#glass)"/>
+    <rect width="394" height="244" rx="19" fill="url(#glass)" stroke="#69cdbb" stroke-width="2"/>
+    <path d="M0 45h394M31 88h332M31 130h332M31 172h332M31 214h332" stroke="#95e2d2" stroke-opacity=".22" stroke-width="1.5"/>
+    <path d="M25 23h.5M40 23h.5M55 23h.5" stroke="#72d8c6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M286 23h77" stroke-width="6" stroke="#9ff7da" opacity=".3" stroke-linecap="round"/>
+    <g fill="url(#bars)">
+      <rect x="40" y="156" width="25" height="58" rx="4"/><rect x="87" y="138" width="25" height="76" rx="4"/>
+      <rect x="134" y="152" width="25" height="62" rx="4"/><rect x="181" y="110" width="25" height="104" rx="4"/>
+      <rect x="228" y="134" width="25" height="80" rx="4"/><rect x="275" y="100" width="25" height="114" rx="4"/>
+      <rect x="322" y="79" width="25" height="135" rx="4"/>
+    </g>
+    <path d="m35 134 58-26 52 18 44-39 57 16 51-37 38-10" stroke="#d6ffdf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M93 108h.1M145 126h.1M189 87h.1M246 103h.1M297 66h.1M335 56h.1" stroke="#e0fff4" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(471 221)">
+    <rect width="134" height="124" x="-67" y="-57" rx="18" fill="#082336" opacity=".6"/>
+    <rect width="134" height="124" x="-67" y="-62" rx="18" fill="#114448" stroke="#78d1b1" stroke-width="2"/>
+    <g stroke-width="17" transform="rotate(-90)">
+      <circle r="36" stroke="#71f6ba" stroke-dasharray="122 230"/>
+      <circle r="36" stroke="#54b8e1" stroke-dasharray="54 230" stroke-dashoffset="-128"/>
+      <circle r="36" stroke="#ffda91" stroke-dasharray="32 230" stroke-dashoffset="-188"/>
+    </g>
+  </g>
+</svg>

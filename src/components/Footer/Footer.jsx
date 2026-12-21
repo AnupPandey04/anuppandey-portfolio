@@ -1,46 +1,14 @@
-const Footer = () => {
-  // Smooth scroll function
-  const handleScroll = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+import { FiArrowUp } from 'react-icons/fi'
+import { navigation } from '../../constants'
 
+export default function Footer() {
   return (
-    <footer className="text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw]">
-      <div className="container mx-auto text-center">
-        {/* Name / Logo */}
-        <h2 className="text-xl font-semibold text-purple-500">Anup Pandey</h2>
-
-        {/* Navigation Links - Responsive */}
-        <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4">
-          {[
-            { name: "About", id: "about" },
-            { name: "Skills", id: "skills" },
-            { name: "Experience", id: "experience" },
-            { name: "Certificates", id: "certificates" },
-            { name: "Projects", id: "work" },
-            { name: "Education", id: "education" },
-          ].map((item, index) => (
-            <button
-              key={index}
-              onClick={() => handleScroll(item.id)}
-              className="hover:text-purple-500 text-sm sm:text-base my-1"
-            >
-              {item.name}
-            </button>
-          ))}
-        </nav>
-
-
-        {/* Copyright Text */}
-        <p className="text-sm text-gray-400 mt-6">
-          © 2026 Anup Pandey. All rights reserved.
-        </p>
-      </div>
+    <footer className="wrap footer">
+      <small>© {new Date().getFullYear()} Anup Pandey</small>
+      <nav aria-label="Footer">
+        {navigation.map(({ id, label }) => <a key={id} href={'#' + id}>{label}</a>)}
+      </nav>
+      <a href="#about">Back to top <FiArrowUp aria-hidden="true" /></a>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}

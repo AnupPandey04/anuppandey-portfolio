@@ -1,178 +1,39 @@
-<h1 align="center">⭐ Anup Pandey — Personal Portfolio</h1>
-<p align="center"><b>Built using React, Vite, Tailwind, and modern UI animations</b></p>
+# Anup Pandey · Portfolio
 
----
+[Visit the portfolio](https://anuppandey-portfolio.vercel.app/) · [GitHub](https://github.com/AnupPandey04) · [LinkedIn](https://www.linkedin.com/in/anup-pandey-/)
 
-## 🚀 Live Demo  
-👉 **https://www.anuppandey.me**
-👉 **https://anuppandey-portfolio.vercel.app/**
+A responsive, dark-themed portfolio for my work in full-stack development, machine learning and DevOps. Built with React 19, Vite 7, Tailwind CSS and React Icons. DM Sans and Space Grotesk ship with the site through Fontsource.
 
----
+## Featured work
 
-## 📌 Tech Stack
+| Project | Focus |
+| --- | --- |
+| [WanderWise AI](https://github.com/AnupPandey04/WanderWise-AI---chatbot) | AI trip planning, container deployment and infrastructure monitoring |
+| [MessWise](https://github.com/AnupPandey04/MessWise) | Food waste analytics and meal forecasting with simulated data |
+| [Email Scheduler](https://github.com/AnupPandey04/email-scheduler) | Background jobs, retries and delivery logs |
 
-### 🎨 Frontend
-- ⚛️ **React**
-- ⚡ **Vite**
-- 🎨 **Tailwind CSS v4**
-- 🌀 **React Parallax Tilt**
-- ⌨️ **react-type-animation**
-- 🔔 **React Toastify** (Email Alerts)
-- 🎭 **React Icons**
+The project gallery also includes WayWise, Early Student Dropout Prediction, India Health Analytics and Aura. Each project has a details dialog and a link to its source.
 
-### 🛠 Tools & Services
-- 📬 **EmailJS** — Contact form backend  
-- ☁️ **Vercel** — Deployment & Hosting  
-- 🗂 **ESLint** — Code linting  
-- 💡 **Google Fonts (Poppins)**  
+## Local development
 
----
+Use Node.js 22.12 or newer with npm.
 
-## 📁 Project Structure
-
-```txt
-myportfolio/
-├─ public/
-│  └─ vite.svg
-│
-├─ src/
-│  ├─ assets/
-│  │  ├─ profile2.png
-│  │  ├─ tech_logo/
-│  │  ├─ company_logo/
-│  │  ├─ education_logo/
-│  │  └─ work_logo/
-│  │
-│  ├─ components/
-│  │  ├─ About/
-│  │  │  └─ About.jsx
-│  │  ├─ Skills/
-│  │  │  └─ Skills.jsx
-│  │  ├─ Experience/
-│  │  │  └─ Experience.jsx
-│  │  ├─ Work/
-│  │  │  └─ Work.jsx
-│  │  ├─ Education/
-│  │  │  └─ Education.jsx
-│  │  ├─ Contact/
-│  │  │  └─ Contact.jsx
-│  │  ├─ Footer/
-│  │  │  └─ Footer.jsx
-│  │  ├─ Navbar/
-│  │  │  └─ Navbar.jsx
-│  │
-│  ├─ App.jsx
-│  ├─ BlurBlob.jsx
-│  ├─ constants.js
-│  ├─ main.jsx
-│  └─ index.css
-│
-├─ index.html
-├─ vite.config.js
-├─ eslint.config.js
-├─ package.json
-├─ package-lock.json
-├─ .gitignore
-└─ README.md
-```
-
----
-
-## ✨ Features
-
-### 🎯 About Section  
-- Typing animation  
-- 3D tilt profile image  
-- Gradient glowing buttons  
-
-### 🧠 Skills Section  
-- Categorized skill cards  
-- Logos for all tools  
-- Tilt hover animations  
-
-### 💼 Experience  
-- Vertical timeline  
-- Company logos  
-- Smooth animations  
-
-### 🎓 Education  
-- Alternating responsive layout  
-- Beautiful card UI  
-
-### 🧪 Projects  
-- Expandable project cards  
-- Tech tags  
-- GitHub + Live demo buttons  
-
-### 📬 Contact Form  
-- Fully integrated EmailJS  
-- Toast alerts (success + failure)
-
-### 🦶 Footer  
-- Social icons  
-- Smooth scroll links  
-
----
-
-## 🛠 Installation & Setup
-
-### 1️⃣ Clone repository
-```bash
+```sh
 git clone https://github.com/AnupPandey04/anuppandey-portfolio.git
 cd anuppandey-portfolio
-```
-### 2️⃣ Install dependencies
-```bash
-npm install
-```
-### 3️⃣ Start development server
-```bash
+npm ci
 npm run dev
 ```
-### 4️⃣ Build for production
-```bash
-npm run build
-```
-### 5️⃣ Preview production build
-```bash
-npm run preview
-```
 
----
+Run `npm run lint` and `npm run build` before deploying. Use `npm run preview` to check the production build. Vercel serves the generated `dist/` directory.
 
-## 🔧 EmailJS Setup
+## Updating content
 
-Configured in `Contact.jsx`:
+- Edit `src/constants.js` for project details, profile links, navigation, work experience and education. The first three projects appear as featured cards. Omit the demo field for projects without a public deployment.
+- Edit `src/components/Skills/Skills.jsx` for technical skills and coding achievements.
+- Add certificate images to `src/assets/certificates/` and their verification links to `src/certificates.js`.
+- The contact form uses EmailJS. Its public identifiers are in `src/components/Contact/Contact.jsx`. The email template uses `user_name`, `user_email`, `subject` and `message`. If you fork the site, use your own EmailJS service, template and public key.
 
-- **Service ID:** `from emailjs`  
-- **Template ID:** `from emailjs`  
-- **Public Key:** `from emailjs`  
+## Interface checks
 
----
-
-## 📦 Deployment (Vercel)
-
-- Push your code to **GitHub**
-- Vercel automatically builds & deploys
-- **Auto SSL (HTTPS)** enabled
-- Custom domain: **https://www.anuppandey.me**
-
----
-
-<p align="center">
-  <img src="https://img.shields.io/badge/React-19-blue?logo=react&style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Vite-7.2-646CFF?logo=vite&style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/TailwindCSS-4.1-38BDF8?logo=tailwindcss&style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel&style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/EmailJS-Working-brightgreen?style=for-the-badge"/>
-</p>
-
----
-
-## 💬 Contact
-
-- 📩 **Email:** ansh47822@gmail.com  
-- 🔗 **LinkedIn:** https://www.linkedin.com/in/anup-pandey-/  
-- 🌐 **Portfolio:** https://www.anuppandey.me  
-
----
+Check the mobile menu, section links and expanded galleries at phone and desktop widths. Use Tab to reach each project and certificate, Enter to open its details and Escape to return. When testing contact form behaviour, mock the EmailJS request to avoid sending a real message.

@@ -1,159 +1,69 @@
-import React, { useState, useEffect } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { useEffect, useRef, useState } from 'react'
+import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
+import { navigation } from '../../constants'
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const [isScrolled, setIsScrolled] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('about')
+  const header = useRef(null)
+  const toggle = useRef(null)
 
-  // Detect scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Smooth scroll
-  const handleMenuItemClick = (sectionId) => {
-    setActiveSection(sectionId);
-    setIsOpen(false);
-
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
+    const sections = [...document.querySelectorAll('main section[id]')]
+    function trackSection() {
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= 135)
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      setActive(atBottom ? 'contact' : current?.id || 'about')
     }
-  };
+    trackSection()
+    window.addEventListener('scroll', trackSection, { passive: true })
+    window.addEventListener('resize', trackSection)
+    return () => {
+      window.removeEventListener('scroll', trackSection)
+      window.removeEventListener('resize', trackSection)
+    }
+  }, [])
 
-  const menuItems = [
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    { id: "experience", label: "Experience" },
-    { id: "certificates", label: "Certificates" },
-    { id: "work", label: "Projects" },
-    { id: "education", label: "Education" },
-  ];
+  useEffect(() => {
+    if (!open) return
+    function dismissOutside(event) {
+      if (!header.current.contains(event.target)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismissOutside)
+    return () => document.removeEventListener('pointerdown', dismissOutside)
+  }, [open])
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition duration-300 px-6 md:px-[7vw] lg:px-[20vw] ${
-        isScrolled
-          ? "bg-[#050414]/60 backdrop-blur-md shadow-md"
-          : "bg-transparent"
-      }`}
+    <header ref={header} className="site-header"
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={event => {
+        if (open && event.key === 'Escape') {
+          setOpen(false)
+          toggle.current.focus()
+        }
+      }}
     >
-      {/* MAIN NAVBAR */}
-      <div className="text-white py-5 flex items-center w-full">
-
-        {/* LOGO (LEFT) */}
-        <div className="text-lg font-semibold cursor-pointer flex-shrink-0">
-          <span className="text-[#8245ec]">&lt;</span>
-          <span className="text-white">Anup</span>
-          <span className="text-[#8245ec]">/</span>
-          <span className="text-white">Pandey</span>
-          <span className="text-[#8245ec]">&gt;</span>
-        </div>
-
-        {/* MENU (CENTER) */}
-        <ul className="hidden md:flex flex-1 justify-center space-x-6 text-gray-300">
-          {menuItems.map((item) => (
-            <li
-              key={item.id}
-              className={`cursor-pointer hover:text-[#8245ec] transition ${
-                activeSection === item.id ? "text-[#8245ec]" : ""
-              }`}
-            >
-              <button onClick={() => handleMenuItemClick(item.id)}>
-                {item.label}
-              </button>
-            </li>
+      <div className="wrap header-inner">
+        <a className="brand" href="#about" aria-label="AP, Anup Pandey home" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">&lt;</span>AP<span aria-hidden="true">/&gt;</span>
+        </a>
+        <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open}
+          aria-controls="navigation" aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}>
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <nav id="navigation" className={open ? 'is-open' : ''} aria-label="Main">
+          {navigation.map(({ id, label }) => (
+            <a key={id} href={'#' + id} aria-current={id === active ? 'location' : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
           ))}
-        </ul>
-
-        {/* RIGHT SIDE (ICONS + MOBILE MENU) */}
-        <div className="flex items-center ml-auto space-x-4">
-
-          {/* DESKTOP ICONS */}
-          <div className="hidden md:flex space-x-4">
-            <a
-              href="https://github.com/AnupPandey04"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-300 hover:text-[#8245ec] transition"
-            >
-              <FaGithub size={24} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/anup-pandey-/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-300 hover:text-[#8245ec] transition"
-            >
-              <FaLinkedin size={24} />
-            </a>
-          </div>
-
-          {/* MOBILE MENU ICON */}
-          <div className="md:hidden">
-            {isOpen ? (
-              <FiX
-                className="text-3xl text-[#8245ec] cursor-pointer"
-                onClick={() => setIsOpen(false)}
-              />
-            ) : (
-              <FiMenu
-                className="text-3xl text-[#8245ec] cursor-pointer"
-                onClick={() => setIsOpen(true)}
-              />
-            )}
-          </div>
-        </div>
+        </nav>
+        <a className="contact-link" href="#contact" onClick={() => setOpen(false)}>
+          Let’s talk <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
-
-      {/* MOBILE MENU */}
-      {isOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#050414]/90 backdrop-blur-lg z-50 rounded-lg shadow-lg md:hidden">
-          <ul className="flex flex-col items-center space-y-4 py-4 text-gray-300">
-            {menuItems.map((item) => (
-              <li
-                key={item.id}
-                className={`cursor-pointer hover:text-white ${
-                  activeSection === item.id ? "text-[#8245ec]" : ""
-                }`}
-              >
-                <button onClick={() => handleMenuItemClick(item.id)}>
-                  {item.label}
-                </button>
-              </li>
-            ))}
-
-            {/* SOCIAL ICONS */}
-            <div className="flex space-x-4 pt-2">
-              <a
-                href="https://github.com/AnupPandey04"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <FaGithub size={24} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/anup-pandey-/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
-              >
-                <FaLinkedin size={24} />
-              </a>
-            </div>
-          </ul>
-        </div>
-      )}
-    </nav>
-  );
-};
-
-export default Navbar;
+    </header>
+  )
+}
