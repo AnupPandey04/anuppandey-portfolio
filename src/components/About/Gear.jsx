@@ -41,7 +41,7 @@ function Wheel({ name, teeth, direction }) {
     <g transform={'translate(' + x + ' ' + y + ')'}>
       <g className={'wheel wheel-' + name} style={style}>
         <path d={outline(teeth)} strokeLinejoin="round" strokeWidth="2" />
-        <circle r={radius - 24} fill="#071122" strokeWidth="1.5" />
+        <circle r={radius - 24} fill="var(--gear-face, #071122)" strokeWidth="1.5" />
         {main ? (
           <>
             <circle r="193" fill="none" strokeWidth="6" pathLength="140" strokeDasharray="0.22 .78" />
@@ -51,7 +51,7 @@ function Wheel({ name, teeth, direction }) {
         ) : (
           <>
             <circle r={radius * .36} strokeWidth="2" />
-            <circle r={radius * .26} fill="#050913" stroke="none" />
+            <circle r={radius * .26} fill="var(--gear-hub, #050913)" stroke="none" />
             <circle r={radius * .54} pathLength="12" strokeWidth="4" strokeDasharray=".18 2.82" fill="none" />
           </>
         )}
@@ -65,14 +65,14 @@ export default function Gear() {
     <svg className="gear-train" viewBox="-300 -300 600 600" aria-hidden="true">
       <defs>
         <linearGradient id="gear-edge" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#50fff2" />
-          <stop offset=".53" stopColor="#309aff" />
-          <stop offset="1" stopColor="#ac77ff" />
+          <stop stopColor="var(--edge-start, #50fff2)" />
+          <stop offset=".53" stopColor="var(--edge-middle, #309aff)" />
+          <stop offset="1" stopColor="var(--edge-end, #ac77ff)" />
         </linearGradient>
         <linearGradient id="gear-metal" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#0b505e" />
-          <stop offset=".53" stopColor="#0b2145" />
-          <stop offset="1" stopColor="#38236d" />
+          <stop stopColor="var(--metal-start, #0b505e)" />
+          <stop offset=".53" stopColor="var(--metal-middle, #0b2145)" />
+          <stop offset="1" stopColor="var(--metal-end, #38236d)" />
         </linearGradient>
       </defs>
       {wheels.map(wheel => <Wheel key={wheel.name} {...wheel} />)}

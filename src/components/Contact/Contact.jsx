@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import emailjs from '@emailjs/browser'
 import { FiArrowUpRight, FiMail, FiSend } from 'react-icons/fi'
 import { links } from '../../constants'
 
@@ -17,7 +16,9 @@ export default function Contact() {
     const form = event.currentTarget
     setStatus('sending')
     try {
-      await emailjs.sendForm(service, template, form, { publicKey })
+      // EmailJS reads localStorage on import, which can throw in restricted browsers.
+      const { sendForm } = await import('@emailjs/browser')
+      await sendForm(service, template, form, { publicKey })
       form.reset()
       setStatus('sent')
     } catch {

@@ -1,0 +1,52 @@
+.pointer-glow {
+  --spark: #4ff8ff;
+  --tail: #a395ff;
+  --aura: #1ebef21c;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity .25s ease-out;
+}
+[data-theme="light"] .pointer-glow {
+  --spark: #007ecf;
+  --tail: #7243ea;
+  --aura: #279aff1c;
+}
+.pointer-glow.moving { opacity: 1; transition-duration: .08s; }
+.pointer-glow span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--spark);
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.pointer-glow .halo {
+  width: 30px;
+  border: 1px solid currentColor;
+  background: transparent;
+  box-shadow: 0 0 10px var(--aura), inset 0 0 10px var(--aura);
+  opacity: .8;
+}
+.pointer-glow .halo::before {
+  content: '';
+  position: absolute;
+  inset: -140px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--aura), transparent);
+}
+.pointer-glow span:nth-child(3) { opacity: .82; width: 4px; }
+.pointer-glow span:nth-child(4) { opacity: .7; width: 4px; color: var(--blue); }
+.pointer-glow span:nth-child(5) { opacity: .55; width: 3px; color: var(--tail); }
+.pointer-glow span:nth-child(6) { opacity: .4; width: 2px; color: var(--tail); }
+body:has(dialog[open]) .pointer-glow { display: none; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .pointer-glow { display: none; }
+}

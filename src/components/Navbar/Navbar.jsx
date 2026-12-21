@@ -1,12 +1,34 @@
-import { useEffect, useRef, useState } from 'react'
-import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FiArrowUpRight, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi'
 import { navigation } from '../../constants'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('about')
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
+  const themeLabel = light ? 'Switch to dark theme' : 'Switch to light theme'
   const header = useRef(null)
   const toggle = useRef(null)
+
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    // Apply text and background colors together, without the hover transitions.
+    root.classList.add('changing-theme')
+    root.dataset.theme = light ? 'light' : 'dark'
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim()
+    const frame = requestAnimationFrame(() => root.classList.remove('changing-theme'))
+    return () => cancelAnimationFrame(frame)
+  }, [light])
+
+  function switchTheme() {
+    setLight(!light)
+    setOpen(false)
+    try {
+      localStorage.setItem('portfolio-theme', light ? 'dark' : 'light')
+    } catch {
+      // The toggle still works for this page when storage is unavailable.
+    }
+  }
 
   useEffect(() => {
     const sections = [...document.querySelectorAll('main section[id]')]
@@ -47,7 +69,7 @@ export default function Navbar() {
     >
       <div className="wrap header-inner">
         <a className="brand" href="#about" aria-label="AP, Anup Pandey home" onClick={() => setOpen(false)}>
-          <img src="/monogram.svg" width="53" height="36" alt="AP" />
+          <img src={light ? '/monogram-light.svg' : '/monogram.svg'} width="53" height="36" alt="AP" />
         </a>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open}
           aria-controls="navigation" aria-label={open ? 'Close menu' : 'Open menu'}
@@ -60,9 +82,15 @@ export default function Navbar() {
               onClick={() => setOpen(false)}>{label}</a>
           ))}
         </nav>
-        <a className="contact-link" href="#contact" onClick={() => setOpen(false)}>
-          Let’s talk <FiArrowUpRight aria-hidden="true" />
-        </a>
+        <div className="header-actions">
+          <button className="theme-toggle" type="button" onClick={switchTheme}
+            title={themeLabel} aria-label={themeLabel}>
+            {light ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}
+          </button>
+          <a className="contact-link" href="#contact" onClick={() => setOpen(false)}>
+            Let’s talk <FiArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </header>
   )

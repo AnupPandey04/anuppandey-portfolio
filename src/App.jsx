@@ -7,6 +7,7 @@ import Education from './components/Education/Education'
 import Certificates from './components/Certificates/Certificates'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
+import PointerGlow from './components/PointerGlow'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <PointerGlow />
     </>
   )
 }
